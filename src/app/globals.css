@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk";
+
+@theme {
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --color-ink: #0b1730;
+  --color-body: #3a465e;
+  --color-muted: #5f6b82;
+  --color-line: #e2e7ef;
+  --color-mist: #f6f8fb;
+  --color-accent: #1f5fd0;
+  --color-accent-soft: #eaf1fd;
+  --color-good: #0b7a28;
+  --color-good-soft: #e8f6eb;
+  --color-warn: #8a5300;
+  --color-warn-soft: #fdf3dd;
+  --color-bad: #b3262a;
+  --color-bad-soft: #fdecec;
+  --radius-card: 14px;
+}
+@layer base {
+  html { color-scheme: light; scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-[16px] leading-relaxed text-body antialiased; }
+  h1, h2, h3, h4 { @apply text-ink font-semibold; text-wrap: balance; letter-spacing: -0.015em; line-height: 1.2; }
+  p { text-wrap: pretty; }
+  button:not(:disabled), summary, label { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 6px; }
+  table { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+@utility wrap { @apply mx-auto w-full max-w-[1160px] px-5 sm:px-8; }
+@utility card { @apply rounded-card border border-line bg-white; }
+@utility num { font-variant-numeric: tabular-nums; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.rise { animation: rise .28s ease-out; }
+@keyframes breathe { 50% { opacity: .35; } }
+.breathe { animation: breathe 1.6s ease-in-out infinite; }
+@media print {
+  .no-print { display: none !important; }
+  .print-open { display: block !important; }
+  body { font-size: 11pt; }
+  section { break-inside: auto; } tr, .card, li { break-inside: avoid; } h2, h3 { break-after: avoid; }
+  @page { margin: 16mm; }
+}
+
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  table { min-width: 0 !important; font-size: 10px !important; table-layout: auto; }
+  thead tr, th, td { font-size: inherit !important; } td, th { overflow-wrap: break-word; padding-right: 6px !important; }
+  tr, figure, li { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  [role="region"] { overflow: visible !important; }
+  .recharts-responsive-container, .recharts-responsive-container div, .recharts-wrapper, .recharts-surface { width: 100% !important; max-width: 100%; }
+}
